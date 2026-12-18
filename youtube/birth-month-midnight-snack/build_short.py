@@ -53,7 +53,7 @@ def main():
         plan.append((clip[s["id"]], 1, 3, [(s["caption"], 120)]))
     plan.append((clip["12-december"], 1, 5, [("DECEMBER", 120)]))
     plan.append((clip["13-twist"], 0, 6, [("WAIT...", 110), ("WHERE DID THE SNACKS GO?", 64)]))
-    plan.append((clip["12-december"], 0, 3, [("COMMENT YOUR MONTH", 92)]))
+    plan.append((clip["12-december"], 0, 3, [("COMMENT YOUR MONTH", 80)]))
     parts = []
     for i, (src, start, dur, lines) in enumerate(plan):
         out = os.path.join(tmp, f"{i:02d}.mp4"); segment(src, start, dur, lines, out); parts.append(out)
