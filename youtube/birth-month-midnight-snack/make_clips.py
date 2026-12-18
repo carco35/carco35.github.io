@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Make each shot in shots.json with Google's Veo through the Gemini API.
 
-The API key is never read here: the cloud environment's network secret adds
-it to requests to generativelanguage.googleapis.com. Already-made clips are
+The API key comes from the GEMINI_API_KEY environment variable if it is set;
+otherwise the cloud environment's network secret adds it to requests to
+generativelanguage.googleapis.com. The key is never printed. Already-made clips are
 skipped, so it is safe to run again. Usage:
   python3 make_clips.py [--model NAME] [--only 03-march] [--redo 03-march]
 """
@@ -18,10 +19,13 @@ def ctx():
             return ssl.create_default_context(cafile=f)
     return ssl.create_default_context()
 CTX = ctx()
+HEADERS = {"Content-Type": "application/json"}
+if os.environ.get("GEMINI_API_KEY"):
+    HEADERS["x-goog-api-key"] = os.environ["GEMINI_API_KEY"].strip()
 
 def call(url, body=None, raw=False):
     req = urllib.request.Request(url, data=json.dumps(body).encode() if body is not None else None,
-                                 headers={"Content-Type": "application/json"})
+                                 headers=HEADERS)
     try:
         with urllib.request.urlopen(req, context=CTX, timeout=300) as r:
             data = r.read()
