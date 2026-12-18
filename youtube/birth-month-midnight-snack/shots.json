@@ -1,0 +1,18 @@
+{
+  "style": "Style: photorealistic, cinematic macro food shot, 9:16 vertical, cozy home kitchen at midnight, warm lamp light, dark background, shallow depth of field, slow motion, visible steam, rich texture, ASMR feel with crisp food sounds and no music, no text, no people. The animal is small, fluffy, and wears a tiny apron, then gently pushes the plate toward the camera.",
+  "shots": [
+    {"id": "01-january",   "caption": "JANUARY",   "prompt": "A polar bear cub pours hot cocoa over a toasted marshmallow in a mug"},
+    {"id": "02-february",  "caption": "FEBRUARY",  "prompt": "A bunny breaks a chocolate lava cake with a spoon as the molten center flows out"},
+    {"id": "03-march",     "caption": "MARCH",     "prompt": "A red fox pulls apart cheesy garlic bread with a long cheese stretch"},
+    {"id": "04-april",     "caption": "APRIL",     "prompt": "A duckling next to a stack of jiggling Japanese souffle pancakes with butter and syrup"},
+    {"id": "05-may",       "caption": "MAY",       "prompt": "A hedgehog snaps a mozzarella stick in half, cheese stretching"},
+    {"id": "06-june",      "caption": "JUNE",      "prompt": "An otter drizzles coconut cream over mango sticky rice"},
+    {"id": "07-july",      "caption": "JULY",      "prompt": "A golden retriever puppy behind a sizzling smash burger, cheese melting over the edge"},
+    {"id": "08-august",    "caption": "AUGUST",    "prompt": "A penguin pulls apart a frosty mochi ice cream ball"},
+    {"id": "09-september", "caption": "SEPTEMBER", "prompt": "An owl pours icing onto a warm cinnamon roll"},
+    {"id": "10-october",   "caption": "OCTOBER",   "prompt": "A black kitten dips an apple into flowing caramel"},
+    {"id": "11-november",  "caption": "NOVEMBER",  "prompt": "A capybara scoops creamy baked mac and cheese with a crispy top"},
+    {"id": "12-december",  "caption": "DECEMBER",  "prompt": "A raccoon in a chef hat lifts ramen noodles with chopsticks, a jammy egg on top, and a wall clock reads midnight"},
+    {"id": "13-twist",     "caption": "",          "prompt": "The same raccoon in a chef hat sits on top of a pile of twelve empty plates, crumbs on its face, frozen, slowly looking at the camera as if caught"}
+  ]
+}
