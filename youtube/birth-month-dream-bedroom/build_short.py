@@ -3,12 +3,12 @@
 
 Every clip plays in full, in month order (Jan-Oct 4 s, November and December
 6 s, about 52 s), each fading up from dark. The month name sits at the top in
-big white letters; January also carries the title, November is marked the
-winner, and December ends on the ask.
+big white letters; January also carries the title, and December ends by asking
+viewers which room is best (there is no set winner).
 
 Music is optional: pass --music track.mp3 (for example a track downloaded from
 YouTube's Audio Library) and the script finds the track's loudest swell and
-shifts the music so that swell lands on November, then mixes it under the
+shifts the music so that swell lands on December (the snow-globe shake), then mixes it under the
 clips' own ambient sound. Without --music the Short keeps only the ambient sound.
 Output: short.mp4
 """
@@ -61,11 +61,11 @@ def music_offset(path, swell_at, tmp):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--music", help="optional music file to mix in, swell aligned to November")
+    ap.add_argument("--music", help="optional music file to mix in, swell aligned to December")
     a = ap.parse_args()
     shots = json.load(open(os.path.join(HERE, "shots.json")))["shots"]
     tmp = os.path.join(HERE, "build"); os.makedirs(tmp, exist_ok=True)
-    parts, t0, nov_start = [], 0.0, None
+    parts, t0, swell_start = [], 0.0, None
     for i, s in enumerate(shots):
         src = os.path.join(HERE, "clips", s["id"] + ".mp4")
         if not os.path.exists(src):
@@ -74,11 +74,9 @@ def main():
         extra = text(s["caption"], 120, 230)
         if s["id"] == "01-january":
             extra += text("YOUR BIRTH MONTH =", 84, 410, start=0, end=3.6) + text("YOUR DREAM BEDROOM", 84, 515, start=0, end=3.6)
-        if s["id"] == "11-november":
-            nov_start = t0
-            extra += text("THE WINNER", 76, 400, color="0xFFD34D", start=0.6, end=d)
         if s["id"] == "12-december":
-            extra += text("COMMENT YOUR MONTH", 76, 400, start=d - 2.6, end=d)
+            swell_start = t0  # the globe shake is the climax
+            extra += text("WHICH ROOM IS BEST?", 76, 400, start=d - 2.8, end=d) + text("COMMENT YOUR MONTH", 64, 500, start=d - 2.8, end=d)
         out = os.path.join(tmp, f"{i:02d}.mp4"); segment(src, d, extra, out); parts.append(out)
         print("cut", s["id"], f"at {t0:.0f}s"); t0 += d
     lst = os.path.join(tmp, "list.txt")
@@ -87,8 +85,8 @@ def main():
     run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", lst, "-c", "copy", joined])
     final = os.path.join(HERE, "short.mp4")
     if a.music:
-        off, peak = music_offset(a.music, (nov_start or 0) + 0.5, tmp)
-        print(f"music: loudest swell at {peak:.1f}s in the track; starting the track at {off:.1f}s so it lands on November")
+        off, peak = music_offset(a.music, (swell_start or 0) + 0.3, tmp)
+        print(f"music: loudest swell at {peak:.1f}s in the track; starting the track at {off:.1f}s so it lands on December")
         fc = (f"[1:a]atrim=start={off},asetpts=PTS-STARTPTS,afade=t=in:d=1.5,afade=t=out:st={t0 - 2.5}:d=2.5,volume=0.55[m];"
               f"[0:a]volume=1.0[amb];[amb][m]amix=inputs=2:duration=first:normalize=0,volume=6dB,alimiter=limit=0.8:level=false[a]")
         run(["ffmpeg", "-v", "error", "-y", "-i", joined, "-i", a.music, "-filter_complex", fc, "-map", "0:v", "-map", "[a]",
@@ -97,7 +95,7 @@ def main():
         run(["ffmpeg", "-v", "error", "-y", "-i", joined, "-c:v", "copy", "-af", "volume=14dB,alimiter=limit=0.8:level=false",
              "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", final])
     print("done:", final, run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", final]).strip(),
-          f"(November starts at {nov_start:.0f}s)")
+          f"(December starts at {swell_start:.0f}s)")
 
 if __name__ == "__main__":
     main()
