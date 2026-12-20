@@ -1,0 +1,77 @@
+{
+  "style": "Style: photorealistic, cinematic, 9:16 vertical, symmetrical one-point composition with the bed perfectly centred, the room starts dim and gently lights up as the camera makes one slow smooth push-in toward the bed, cozy dreamy atmosphere, shallow depth of field, soft ASMR ambient sound only (fabric rustling, rain, crackling fire, wind) with no music and no speech, no text, no people, no human hands. The animal is a real, small, fluffy living baby animal (not a toy or plush), sitting calmly in the middle of the bed.",
+  "shots": [
+    {
+      "id": "01-january",
+      "caption": "JANUARY",
+      "duration": 4,
+      "prompt": "A baby polar bear on a bed in an ice-blue igloo bedroom with carved snow walls, frost slowly spreading across the round window"
+    },
+    {
+      "id": "02-february",
+      "caption": "FEBRUARY",
+      "duration": 4,
+      "prompt": "A baby bunny on a pink velvet canopy bed, sheer pink curtains drifting closed around the bed"
+    },
+    {
+      "id": "03-march",
+      "caption": "MARCH",
+      "duration": 4,
+      "prompt": "A small green tree frog on a bed inside a lush greenhouse bedroom full of plants, rain running down the glass roof above"
+    },
+    {
+      "id": "04-april",
+      "caption": "APRIL",
+      "duration": 4,
+      "prompt": "A fluffy baby lamb on a soft white cloud-shaped bed floating in a pastel sky bedroom, pillows gently puffing up"
+    },
+    {
+      "id": "05-may",
+      "caption": "MAY",
+      "duration": 4,
+      "prompt": "A baby fawn on a bed against a wall of flowers that bloom open one by one behind the headboard"
+    },
+    {
+      "id": "06-june",
+      "caption": "JUNE",
+      "duration": 4,
+      "prompt": "A sea otter curled up in a hammock bed inside a wooden beach hut, white curtains billowing in the sea breeze, ocean and sunset outside"
+    },
+    {
+      "id": "07-july",
+      "caption": "JULY",
+      "duration": 4,
+      "prompt": "A baby raccoon on a bed in a cozy wooden treehouse loft, warm string lights switching on one by one along the beams"
+    },
+    {
+      "id": "08-august",
+      "caption": "AUGUST",
+      "duration": 4,
+      "prompt": "A red fox kit on a bed on an open rooftop at night, stars appearing across the sky and a shooting star streaking overhead"
+    },
+    {
+      "id": "09-september",
+      "caption": "SEPTEMBER",
+      "duration": 4,
+      "prompt": "A small owl on a bed surrounded by tall bookshelves in a library bedroom, a book on the bed closes by itself and the reading lamp dims to a warm glow"
+    },
+    {
+      "id": "10-october",
+      "caption": "OCTOBER",
+      "duration": 4,
+      "prompt": "A black kitten on a bed in a wooden attic bedroom, candles around the room lighting one after another in a wave"
+    },
+    {
+      "id": "11-november",
+      "caption": "NOVEMBER",
+      "duration": 6,
+      "prompt": "A red panda snuggled in thick knit blankets on a log cabin bed, the stone fireplace in front of the bed starts with small embers and roars to life with big warm flames, large windows on both sides showing heavy snow falling outside in the dark forest; inside the cabin is warm and dry with no snow indoors, the most beautiful and magical room of all"
+    },
+    {
+      "id": "12-december",
+      "caption": "DECEMBER",
+      "duration": 6,
+      "prompt": "A baby penguin on a tiny bed inside a snow-globe bedroom with snow resting on the floor; suddenly the whole snow globe is shaken, the room tilts and snow swirls everywhere, and the startled penguin tumbles comically off the bed into the snow"
+    }
+  ]
+}

@@ -7,12 +7,13 @@ Already-made clips are skipped, so it is safe to run again. Usage:
   python3 make_clips_openrouter.py --dry-run          # prices the run, spends nothing
   python3 make_clips_openrouter.py --only 01-january
   python3 make_clips_openrouter.py [--model google/veo-3.1-lite] [--resolution 1080p] [--redo 03-march]
+  python3 make_clips_openrouter.py --dir ../other-video   # use another video folder's shots.json and clips/
 """
 import argparse, json, os, ssl, sys, time, urllib.request, urllib.error
 
 API = "https://openrouter.ai/api/v1"
 HERE = os.path.dirname(os.path.abspath(__file__))
-OUT = os.path.join(HERE, "clips")
+OUT = os.path.join(HERE, "clips")  # reset by --dir
 
 def ctx():
     for f in (os.environ.get("SSL_CERT_FILE"), "/root/.ccr/ca-bundle.crt"):
@@ -35,8 +36,9 @@ def call(url, body=None, raw=False):
         sys.exit(f"HTTP {e.code} from {url.split('?')[0]}:\n{e.read().decode(errors='replace')[:1500]}")
     return data if raw else json.loads(data)
 
-def duration(shot_id):
-    return 6 if shot_id in ("12-december", "13-twist") else 4
+def duration(shot):
+    # a shot can set its own length; otherwise the birth-month default
+    return shot.get("duration") or (6 if shot["id"] in ("12-december", "13-twist") else 4)
 
 def price_per_second(model, resolution, audio):
     skus = model.get("pricing_skus") or {}
@@ -48,7 +50,7 @@ def price_per_second(model, resolution, audio):
 
 def make(args, style, shot):
     path = os.path.join(OUT, shot["id"] + ".mp4")
-    body = {"model": args.model, "prompt": f"{shot['prompt']}. {style}", "duration": duration(shot["id"]),
+    body = {"model": args.model, "prompt": f"{shot['prompt']}. {style}", "duration": duration(shot),
             "resolution": args.resolution, "aspect_ratio": "9:16", "generate_audio": not args.no_audio}
     job = call(f"{API}/videos", body)
     print(f"  {shot['id']}: started")
@@ -77,8 +79,11 @@ def main():
     ap.add_argument("--no-audio", action="store_true")
     ap.add_argument("--only", nargs="*"); ap.add_argument("--redo", nargs="*", default=[])
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--dir", default=HERE, help="video folder holding shots.json; clips go in its clips/")
     a = ap.parse_args()
-    plan = json.load(open(os.path.join(HERE, "shots.json")))
+    global OUT
+    OUT = os.path.join(os.path.abspath(a.dir), "clips")
+    plan = json.load(open(os.path.join(a.dir, "shots.json")))
     models = {m["id"]: m for m in call(f"{API}/videos/models")["data"]}
     if a.model not in models:
         sys.exit(f"{a.model} is not on OpenRouter's video model list.")
@@ -88,7 +93,7 @@ def main():
     todo = [s for s in plan["shots"] if (not a.only or s["id"] in a.only)
             and (s["id"] in a.redo or not os.path.exists(os.path.join(OUT, s["id"] + ".mp4")))]
     pps, sku = price_per_second(m, a.resolution, not a.no_audio)
-    secs = sum(duration(s["id"]) for s in todo)
+    secs = sum(duration(s) for s in todo)
     est = f"${pps * secs:.2f} at ${pps}/s ({sku})" if pps is not None else "unknown (no matching price)"
     print(f"{a.model} {a.resolution}{'' if a.no_audio else ' with audio'}: {len(todo)} clips, {secs} s, about {est}")
     if a.dry_run:
